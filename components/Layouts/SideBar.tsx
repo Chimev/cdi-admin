@@ -1,6 +1,6 @@
 'use client'
 
-import { BellRing, BookOpen, Building2, Calendar, ChevronDown, ChevronRight, LayoutDashboard, LogOut, MessageSquareQuote, Settings, Users } from "lucide-react";
+import { BellRing, BookOpen, Building2, Calendar, ChevronDown, ChevronRight, HandCoins, LayoutDashboard, LogOut, MessageSquareQuote, Settings, Users } from "lucide-react";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,8 +13,9 @@ import { useState } from "react";
 export function SideBar () {
  const pathname = usePathname();
   
-  // State to handle the SFD dropdown menu
+  // State to handle the dropdown menus
   const [isSfdOpen, setIsSfdOpen] = useState(true);
+  const [isPartnershipsOpen, setIsPartnershipsOpen] = useState(true);
     return (
         <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
         {/* Admin Header */}
@@ -45,7 +46,34 @@ export function SideBar () {
             Members
           </Link>
 
-          {/* 3. SFD Sub-Navigation Group */}
+          {/* 3. Partnerships Sub-Navigation Group */}
+          <div>
+            <button
+              onClick={() => setIsPartnershipsOpen(!isPartnershipsOpen)}
+              className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+            >
+              <div className="flex items-center">
+                <HandCoins className="w-5 h-5 mr-3 flex-shrink-0" />
+                Partnerships
+              </div>
+              {isPartnershipsOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </button>
+
+            {isPartnershipsOpen && (
+              <div className="mt-1 ml-4 pl-4 border-l-2 border-gray-100 space-y-1">
+                <Link
+                  href="/admin/partnerships/categories"
+                  className={`block px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                    pathname === '/admin/partnerships/categories' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                  }`}
+                >
+                  Categories
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* 4. SFD Sub-Navigation Group */}
           <div>
             <button
               onClick={() => setIsSfdOpen(!isSfdOpen)}
@@ -81,7 +109,7 @@ export function SideBar () {
             )}
           </div>
 
-          {/* 4. Testimonies */}
+          {/* 5. Testimonies */}
           <Link
             href="/admin/testimonies"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -92,7 +120,7 @@ export function SideBar () {
             Testimonies
           </Link>
 
-          {/* 5. Events */}
+          {/* 6. Events */}
           <Link
             href="/admin/events"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -103,7 +131,7 @@ export function SideBar () {
             Events
           </Link>
 
-          {/* 6. Notifications */}
+          {/* 7. Notifications */}
           <Link
             href="/admin/notifications"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -114,7 +142,7 @@ export function SideBar () {
             Push Notifications
           </Link>
 
-          {/* 7. Branches */}
+          {/* 8. Branches */}
           <Link
             href="/admin/branches"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -125,7 +153,7 @@ export function SideBar () {
             Branches
           </Link>
 
-          {/* 8. Settings */}
+          {/* 9. Settings */}
           <Link
             href="/admin/settings"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
