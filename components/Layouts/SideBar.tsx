@@ -1,6 +1,6 @@
 'use client'
 
-import { BellRing, BookOpen, Building2, Calendar, ChevronDown, ChevronRight, LayoutDashboard, LogOut, MessageSquareQuote, Settings } from "lucide-react";
+import { BellRing, BookOpen, Building2, Calendar, ChevronDown, ChevronRight, LayoutDashboard, LogOut, MessageSquareQuote, Settings, Users } from "lucide-react";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +34,18 @@ export function SideBar () {
             Dashboard
           </Link>
 
-          {/* 2. SFD Sub-Navigation Group */}
+          {/* 2. Members */}
+          <Link
+            href="/admin/members"
+            className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+              pathname === '/admin/members' ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50'
+            }`}
+          >
+            <Users className="w-5 h-5 mr-3 flex-shrink-0" />
+            Members
+          </Link>
+
+          {/* 3. SFD Sub-Navigation Group */}
           <div>
             <button
               onClick={() => setIsSfdOpen(!isSfdOpen)}
@@ -70,7 +81,7 @@ export function SideBar () {
             )}
           </div>
 
-          {/* 3. Testimonies */}
+          {/* 4. Testimonies */}
           <Link
             href="/admin/testimonies"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -81,7 +92,7 @@ export function SideBar () {
             Testimonies
           </Link>
 
-          {/* 4. Events */}
+          {/* 5. Events */}
           <Link
             href="/admin/events"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -92,7 +103,7 @@ export function SideBar () {
             Events
           </Link>
 
-          {/* 5. Notifications */}
+          {/* 6. Notifications */}
           <Link
             href="/admin/notifications"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -103,7 +114,7 @@ export function SideBar () {
             Push Notifications
           </Link>
 
-          {/* 6. Branches */}
+          {/* 7. Branches */}
           <Link
             href="/admin/branches"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
@@ -114,7 +125,7 @@ export function SideBar () {
             Branches
           </Link>
 
-          {/* 7. Settings */}
+          {/* 8. Settings */}
           <Link
             href="/admin/settings"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
