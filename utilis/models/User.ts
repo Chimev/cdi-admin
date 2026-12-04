@@ -12,6 +12,7 @@ const UserSchema = new mongoose.Schema({
     default: 'user'
   },
   prayerSlotId: { type: String, default: null }, // e.g. "6-0" = 6:00–6:30 AM
+  branchId: { type: mongoose.Schema.Types.ObjectId, ref: 'Branch', default: null },
   pushTokens: { type: [String], default: [] }, // one per phone
 }, { timestamps: true });
 

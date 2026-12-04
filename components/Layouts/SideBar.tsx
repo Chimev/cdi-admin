@@ -1,6 +1,6 @@
 'use client'
 
-import { BellRing, BookOpen, Calendar, ChevronDown, ChevronRight, LayoutDashboard, LogOut, MessageSquareQuote, Settings } from "lucide-react";
+import { BellRing, BookOpen, Building2, Calendar, ChevronDown, ChevronRight, LayoutDashboard, LogOut, MessageSquareQuote, Settings } from "lucide-react";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,7 +44,7 @@ export function SideBar () {
                 <BookOpen className="w-5 h-5 mr-3 flex-shrink-0" />
                 SFD Management
               </div>
-              {isSfdOpen ? <ChevronDown  className="w-4 h-4" /> : <ChevronRight  className="w-4 h-4" />}
+              {isSfdOpen ? <ChevronDown  className="w-4 h-4" /> : <ChevronRight  className="w-4 h-4" />}
             </button>
             
             {/* The Nested Links */}
@@ -103,7 +103,18 @@ export function SideBar () {
             Push Notifications
           </Link>
 
-          {/* 6. Settings */}
+          {/* 6. Branches */}
+          <Link
+            href="/admin/branches"
+            className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+              pathname === '/admin/branches' ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50'
+            }`}
+          >
+            <Building2 className="w-5 h-5 mr-3 flex-shrink-0" />
+            Branches
+          </Link>
+
+          {/* 7. Settings */}
           <Link
             href="/admin/settings"
             className={`flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${

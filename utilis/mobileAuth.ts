@@ -41,6 +41,7 @@ export function formatUser(user: any) {
     email: user.email,
     role: user.role,
     prayerSlotId: user.prayerSlotId ?? null,
+    branchId: user.branchId ? user.branchId.toString() : null,
     createdAt: user.createdAt,
   };
 }
