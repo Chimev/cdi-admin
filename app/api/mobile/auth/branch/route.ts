@@ -5,11 +5,56 @@ import User from "@/utilis/models/User";
 import Branch from "@/utilis/models/Branch";
 import { formatUser, getMobileUser, jsonResponse } from "@/utilis/mobileAuth";
 
+// GET: the member's own branch (for the Profile screen)
+export async function GET(req: NextRequest) {
+  try {
+    const user = await getMobileUser(req);
+    if (!user) {
+      return jsonResponse(false, "Unauthorized. Please sign in again.", null, 401);
+    }
+
+    if (!user.branchId) {
+      return jsonResponse(true, "No branch set.", null);
+    }
+
+    await connectToDB();
+
+    const branch: any = await Branch.findById(user.branchId)
+      .select("name location whatsapp")
+      .lean();
+
+    if (!branch) {
+      return jsonResponse(true, "No branch set.", null);
+    }
+
+    return jsonResponse(true, "Branch fetched successfully.", {
+      _id: branch._id.toString(),
+      name: branch.name,
+      location: branch.location,
+      whatsapp: branch.whatsapp,
+    });
+  } catch (error) {
+    console.error("Mobile get branch error:", error);
+    return jsonResponse(false, "Something went wrong. Please try again.", null, 500);
+  }
+}
+
+// PATCH: choose a branch — only allowed once, when the member has none yet
 export async function PATCH(req: NextRequest) {
   try {
     const user = await getMobileUser(req);
     if (!user) {
       return jsonResponse(false, "Unauthorized. Please sign in again.", null, 401);
+    }
+
+    // After the first choice, only the admin can change it
+    if (user.branchId) {
+      return jsonResponse(
+        false,
+        "Your branch is already set. Contact the church to change it.",
+        null,
+        409
+      );
     }
 
     const body = await req.json();
