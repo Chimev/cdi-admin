@@ -69,6 +69,14 @@ export function SideBar () {
                 >
                   Categories
                 </Link>
+                <Link
+                  href="/admin/partnerships/payments"
+                  className={`block px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                    pathname === '/admin/partnerships/payments' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                  }`}
+                >
+                  Payments
+                </Link>
               </div>
             )}
           </div>

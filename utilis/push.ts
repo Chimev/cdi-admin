@@ -11,16 +11,9 @@ type PushPayload = {
   data?: Record<string, any>;
 };
 
-export async function sendPushToAll({ title, body, data = {} }: PushPayload) {
-  await connectToDB();
-
-  const users = await User.find({ pushTokens: { $exists: true, $ne: [] } })
-    .select("pushTokens")
-    .lean();
-
-  const tokens = [...new Set(users.flatMap((u: any) => u.pushTokens))].filter(
-    (t) => Expo.isExpoPushToken(t)
-  );
+// Sends one message to a list of phone tokens. Used by every push function below.
+async function sendToTokens(rawTokens: string[], { title, body, data = {} }: PushPayload) {
+  const tokens = [...new Set(rawTokens)].filter((t) => Expo.isExpoPushToken(t));
 
   console.log(`Push: sending "${title}" to ${tokens.length} device(s)`);
 
@@ -58,6 +51,7 @@ export async function sendPushToAll({ title, body, data = {} }: PushPayload) {
     }
   }
 
+  // Clean up phones that uninstalled the app
   if (deadTokens.length > 0) {
     await User.updateMany({}, { $pull: { pushTokens: { $in: deadTokens } } });
   }
@@ -65,6 +59,33 @@ export async function sendPushToAll({ title, body, data = {} }: PushPayload) {
   console.log(`Push: ${tokens.length - failed} accepted, ${failed} failed`);
 
   return { sent: tokens.length - failed };
+}
+
+// Every member's phones
+export async function sendPushToAll(payload: PushPayload) {
+  await connectToDB();
+
+  const users = await User.find({ pushTokens: { $exists: true, $ne: [] } })
+    .select("pushTokens")
+    .lean();
+
+  return sendToTokens(users.flatMap((u: any) => u.pushTokens), payload);
+}
+
+// Only the phones of the members listed (e.g. one member, or unpaid partners)
+export async function sendPushToUsers(userIds: string[], payload: PushPayload) {
+  if (userIds.length === 0) return { sent: 0 };
+
+  await connectToDB();
+
+  const users = await User.find({
+    _id: { $in: userIds },
+    pushTokens: { $exists: true, $ne: [] },
+  })
+    .select("pushTokens")
+    .lean();
+
+  return sendToTokens(users.flatMap((u: any) => u.pushTokens), payload);
 }
 
 type NotifyPayload = PushPayload & {
