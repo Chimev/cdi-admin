@@ -5,6 +5,7 @@ import {
   Search, Loader2, Users, Building2, ArrowRightLeft, X, Save,
   CheckCircle2, AlertCircle, ChevronLeft, ChevronRight,
 } from 'lucide-react';
+import Link from 'next/link';
 
 type Member = {
   _id: string;
@@ -246,9 +247,12 @@ export default function MembersPage() {
                 {members.map((member) => (
                   <tr key={member._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-gray-900">
+                      <Link
+                        href={`/admin/members/${member._id}`}
+                        className="font-semibold text-gray-900 hover:text-[#3a3e98] hover:underline"
+                      >
                         {member.firstName} {member.lastName}
-                      </p>
+                      </Link>
                       <p className="text-gray-500 text-xs mt-0.5">{member.email}</p>
                     </td>
                     <td className="px-6 py-4">
